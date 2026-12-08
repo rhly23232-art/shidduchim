@@ -20,6 +20,23 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
   await page.waitForTimeout(500)
   const toastText = (t) => page.locator('[data-sonner-toast]', { hasText: t }).last()
 
+  // layout: the photo/resume buttons never cover the "לפרטים המלאים" button
+  const overlapRows = await page.evaluate(() =>
+    [...document.querySelectorAll('tbody tr')].filter((tr) => {
+      const btns = [...tr.querySelectorAll('button')]
+      const det = btns.find((x) => /לפרטים המלאים/.test(x.getAttribute('aria-label') || ''))
+      if (!det) return false
+      const d = det.getBoundingClientRect()
+      return btns
+        .filter((x) => x !== det && !/פעולות נוספות/.test(x.getAttribute('aria-label') || ''))
+        .some((x) => {
+          const r = x.getBoundingClientRect()
+          return r.right > d.left && r.left < d.right && r.bottom > d.top && r.top < d.bottom
+        })
+    }).length,
+  )
+  ok(overlapRows === 0, 'row buttons do not overlap "לפרטים המלאים" (' + overlapRows + ' rows)')
+
   // ---- every format, one row each: click opens the file picker immediately
   const rows = page.locator('tbody tr')
   for (let i = 0; i < FORMATS.length; i++) {

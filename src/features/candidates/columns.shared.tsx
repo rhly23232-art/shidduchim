@@ -99,9 +99,10 @@ export const notesColumn = col.accessor('general_notes', {
 export const resumeColumn = col.display({
   id: 'resume',
   header: he.table.resume,
-  meta: { className: 'w-[13rem]' },
+  // photo + resume buttons need ~210px; wider column so they never spill onto the next one
+  meta: { className: 'w-[15.5rem]' },
   cell: ({ row }) => (
-    <div className="flex items-center gap-1">
+    <div className="flex min-w-0 flex-wrap items-center gap-1">
       <PhotoActions candidate={row.original} variant="compact" />
       <ResumeActions candidate={row.original} variant="compact" />
     </div>
