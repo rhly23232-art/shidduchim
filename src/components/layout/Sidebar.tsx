@@ -23,10 +23,10 @@ import { Tooltip } from '@/components/ui/tooltip'
 import { Logo, LogoMark } from './Logo'
 
 const STATUS_DOT = {
-  active: 'bg-success',
+  active: 'bg-online',
   in_process: 'bg-warning-dot',
-  engaged: 'bg-info',
-  paused: 'bg-input-hover',
+  engaged: 'bg-gold-400',
+  paused: 'bg-on-dark-muted',
 } as const
 
 /** A sidebar item that also accepts a dragged candidate of the other gender. */
@@ -75,11 +75,11 @@ function NavItem({
       className={({ isActive }) => {
         const on = active ?? isActive
         return cn(
-          'group relative flex h-10 items-center gap-3 rounded-md text-body font-medium transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-          collapsed ? 'justify-center px-0' : 'px-3',
+          'group relative flex h-11 items-center gap-3 rounded-md text-body transition-[background-color,color,box-shadow] duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900',
+          collapsed ? 'justify-center px-0' : 'px-3.5',
           on
-            ? 'bg-accent text-accent-foreground'
-            : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+            ? 'bg-nav-active font-semibold text-foreground shadow-nav'
+            : 'text-nav hover:bg-white/[0.06] hover:text-on-dark',
         )
       }}
     >
@@ -87,13 +87,10 @@ function NavItem({
         const on = active ?? isActive
         return (
           <>
-            {on && (
-              <span
-                className="absolute inset-y-2 start-0 w-[3px] rounded-full bg-brand"
-                aria-hidden
-              />
-            )}
-            <span className="[&_svg]:size-[18px]" aria-hidden>
+            <span
+              className={cn('[&_svg]:size-5', on ? 'text-gold-600' : 'text-nav')}
+              aria-hidden
+            >
               {icon}
             </span>
             {!collapsed && <span className="flex-1 truncate">{label}</span>}
@@ -125,9 +122,9 @@ function NavItem({
 
 function SectionLabel({ collapsed, children }: { collapsed: boolean; children: string }) {
   return collapsed ? (
-    <div className="mx-2 mb-2 h-px bg-border" aria-hidden />
+    <div className="mx-2 mb-2 h-px bg-white/10" aria-hidden />
   ) : (
-    <p className="px-3 pb-2 text-caption font-medium text-muted-foreground">{children}</p>
+    <p className="px-3.5 pb-1.5 text-caption font-medium text-on-dark-muted">{children}</p>
   )
 }
 
@@ -164,17 +161,17 @@ export function Sidebar({
   return (
     <nav
       aria-label={he.nav.main}
-      className="flex h-full flex-col border-e border-border bg-card text-foreground"
+      className="surface-ink flex h-full flex-col text-on-dark"
     >
       <div
         className={cn(
-          'flex h-16 shrink-0 items-center',
+          'flex h-[88px] shrink-0 items-center',
           collapsed ? 'justify-center px-2' : 'px-5',
         )}
       >
-        {collapsed ? <LogoMark className="size-9" /> : <Logo />}
+        {collapsed ? <LogoMark className="size-10" /> : <Logo onDark />}
       </div>
-      <div className={cn('space-y-6 pt-2', collapsed ? 'px-3' : 'px-3')}>
+      <div className={cn('space-y-5 pt-1', collapsed ? 'px-3' : 'px-5')}>
         <NavItem
           to="/"
           end
@@ -264,13 +261,13 @@ export function Sidebar({
 
       {/* All candidates — quick access list (hidden in the icon rail) */}
       {!collapsed && (
-        <div className="mt-6 flex min-h-0 flex-1 flex-col border-t border-border px-3 pt-4">
-          <p className="px-3 pb-2 text-caption font-medium text-muted-foreground">
+        <div className="mx-5 mt-6 flex min-h-0 flex-1 flex-col border-t border-white/10 pt-4">
+          <p className="px-3.5 pb-2 text-caption font-medium text-on-dark-muted">
             {he.nav.candidates}
           </p>
           <div className="relative pb-2">
             <Search
-              className="pointer-events-none absolute start-3 top-2 size-4 text-muted-foreground"
+              className="pointer-events-none absolute start-3.5 top-3 size-4 text-nav"
               aria-hidden
             />
             <input
@@ -279,7 +276,7 @@ export function Sidebar({
               onChange={(e) => setQ(e.target.value)}
               placeholder={he.nav.quickFind}
               aria-label={he.nav.quickFind}
-              className="h-8 w-full rounded-md border border-input bg-card pe-2 ps-8 text-body-sm text-foreground transition-colors duration-fast hover:border-input-hover focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-0"
+              className="h-10 w-full rounded-md border border-white/15 bg-white/[0.04] pe-2 ps-9 text-body-sm text-on-dark placeholder:text-on-dark-muted transition-colors duration-fast hover:border-white/25 focus-visible:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/30 focus-visible:ring-offset-0"
             />
           </div>
           <ul className="scroll-thin -mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-3">
@@ -291,17 +288,17 @@ export function Sidebar({
                     actions.openCandidate(r.id)
                     onNavigate?.()
                   }}
-                  className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-start transition-colors duration-fast hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full items-center gap-3 rounded-md px-3.5 py-2 text-start transition-colors duration-fast hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                 >
                   <span
                     className={cn('size-2 shrink-0 rounded-full', STATUS_DOT[r.status])}
                     aria-hidden
                   />
-                  <span className="min-w-0 flex-1 truncate text-body-sm text-foreground">
+                  <span className="min-w-0 flex-1 truncate text-body text-on-dark">
                     {fullName(r)}
                     <span className="sr-only"> — {he.status[r.status]}</span>
                   </span>
-                  <span className="tabular shrink-0 text-caption text-muted-foreground">
+                  <span className="tabular shrink-0 text-caption text-on-dark-muted">
                     {r.gender === 'male' ? 'בחור' : 'בחורה'}
                     {r.age !== null ? ` · ${r.age}` : ''}
                   </span>
@@ -309,12 +306,12 @@ export function Sidebar({
               </li>
             ))}
             {list.length === 0 && (
-              <li className="px-3 py-3 text-body-sm text-muted-foreground">
+              <li className="px-3.5 py-3 text-body-sm text-on-dark-muted">
                 {he.filters.noOptions}
               </li>
             )}
             {list.length > shown.length && (
-              <li className="px-3 py-2 text-caption text-muted-foreground">
+              <li className="px-3.5 py-2 text-caption text-on-dark-muted">
                 {he.filters.results(shown.length, list.length)}
               </li>
             )}

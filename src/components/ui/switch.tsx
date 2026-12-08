@@ -23,16 +23,16 @@ export function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-        checked ? 'bg-primary' : 'bg-input-hover',
+        'relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors duration-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        checked ? 'bg-ink shadow-sm' : 'border border-input bg-secondary-hover',
         className,
       )}
     >
       <span
         aria-hidden
         className={cn(
-          'absolute top-0.5 size-5 rounded-full bg-card shadow-sm transition-[inset-inline-start] duration-base',
-          checked ? 'start-[1.375rem]' : 'start-0.5',
+          'absolute top-[3px] size-[18px] rounded-full bg-card shadow-sm transition-[inset-inline-start] duration-base',
+          checked ? 'start-[19px]' : 'start-[3px]',
         )}
       />
     </button>

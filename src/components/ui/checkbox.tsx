@@ -13,14 +13,14 @@ export function CheckboxIndicator({
     <span
       aria-hidden
       className={cn(
-        'grid size-4 shrink-0 place-items-center rounded-sm border transition-colors duration-fast',
+        'grid size-5 shrink-0 place-items-center rounded-[6px] transition-colors duration-fast',
         checked
-          ? 'border-primary bg-primary text-primary-foreground'
-          : 'border-input-hover bg-card',
+          ? 'bg-ink text-primary-foreground shadow-sm'
+          : 'border-[1.5px] border-gold-400 bg-card',
         className,
       )}
     >
-      {checked && <Check className="size-3" strokeWidth={3} />}
+      {checked && <Check className="size-3.5" strokeWidth={2.5} />}
     </span>
   )
 }

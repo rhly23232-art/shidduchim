@@ -46,7 +46,7 @@ export const DialogContent = forwardRef<
         ref={ref}
         {...focus}
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-1.5rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-lg outline-none',
+          'thread-top fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-1.5rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-lg outline-none',
           'data-[state=closed]:duration-fast data-[state=open]:duration-base data-[state=open]:ease-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.98] data-[state=open]:zoom-in-[0.98]',
           className,
         )}
@@ -55,7 +55,7 @@ export const DialogContent = forwardRef<
         {children}
         {!hideClose && (
           <DialogPrimitive.Close
-            className="absolute end-4 top-4 grid size-8 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute end-5 top-5 grid size-10 place-items-center rounded-md border border-input bg-card text-foreground shadow-sm transition-colors duration-fast hover:border-input-hover hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={he.common.close}
           >
             <X className="size-4" />
@@ -69,20 +69,23 @@ DialogContent.displayName = 'DialogContent'
 
 export const DialogHeader = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn('flex flex-col gap-1 border-b border-border px-6 pb-4 pe-16 pt-5', className)}
+    className={cn(
+      'flex flex-col gap-1 border-b border-border bg-gradient-to-b from-secondary to-card px-7 pb-5 pe-20 pt-6',
+      className,
+    )}
     {...props}
   />
 )
 export const DialogBody = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5', className)}
+    className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 py-6', className)}
     {...props}
   />
 )
 export const DialogFooter = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex flex-wrap items-center justify-end gap-2 border-t border-border bg-card px-6 py-4',
+      'flex flex-wrap items-center justify-end gap-2 border-t border-border bg-card px-7 py-5',
       className,
     )}
     {...props}
@@ -95,7 +98,7 @@ export const DialogTitle = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn('text-h2 text-foreground', className)}
+    className={cn('text-dialog text-foreground', className)}
     {...props}
   />
 ))

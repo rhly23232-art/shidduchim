@@ -6,28 +6,39 @@ import { cn } from '@/lib/utils'
 
 /**
  * Button — the only clickable action component in the app.
- * Variants: primary (one per area), outline (default), secondary, ghost, destructive, link.
+ * Variants (Figma "כפתור"): primary = ראשי (one per area), outline = משני (default), gold = זהב,
+ * ghost = שקוף, destructive = מחיקה, destructive-outline = מחיקה-מתאר, secondary, link.
  */
 export const buttonVariants = cva(
   'inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-button transition-[background-color,border-color,color,box-shadow,transform] duration-fast ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover',
+        // ראשי — ink fill with depth
+        primary:
+          'bg-ink text-primary-foreground shadow-btn hover:brightness-[1.12] active:brightness-95',
+        // משני — parchment with a hairline
         outline:
           'border border-input bg-card text-foreground shadow-sm hover:border-input-hover hover:bg-secondary',
         secondary: 'bg-secondary text-foreground hover:bg-secondary-hover',
-        ghost: 'text-foreground hover:bg-secondary',
+        // זהב
+        gold: 'bg-gold text-ink-900 shadow-gold hover:brightness-105 active:brightness-95',
+        // שקוף
+        ghost: 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+        // מחיקה
         destructive:
-          'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive-hover',
-        link: 'h-auto px-0 text-primary underline-offset-4 hover:underline',
+          'bg-danger text-primary-foreground shadow-danger hover:brightness-110 active:brightness-95',
+        // מחיקה-מתאר
+        'destructive-outline':
+          'border border-destructive-line bg-card text-destructive hover:bg-destructive-soft',
+        link: 'h-auto px-0 text-gold-700 underline-offset-4 hover:underline',
       },
       size: {
-        sm: 'h-8 px-3 text-body-sm',
-        md: 'h-10 px-4',
-        lg: 'h-11 px-5 text-body-lg',
-        icon: 'size-9',
-        'icon-sm': 'size-8',
+        sm: 'h-9 rounded-md px-3.5 text-body-sm',
+        md: 'h-11 px-[18px] [&_svg]:size-[18px]',
+        lg: 'h-12 px-6 text-body-lg [&_svg]:size-[18px]',
+        icon: 'size-11',
+        'icon-sm': 'size-9',
       },
     },
     defaultVariants: { variant: 'outline', size: 'md' },

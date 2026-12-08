@@ -190,7 +190,7 @@ function DesktopTable({
 
   return (
     // 768–1023px: horizontal scroll keeps every specified column readable; ≥1024px: sticky header.
-    <div className="relative overflow-x-auto rounded-lg border border-border bg-card lg:overflow-visible">
+    <div className="relative overflow-x-auto rounded-lg border border-border bg-card shadow-md lg:overflow-visible">
       <table className="w-full min-w-[960px] table-fixed border-separate border-spacing-0 text-body lg:min-w-0">
         <caption className="sr-only">{he.table.tableCaption(gender)}</caption>
         <thead>
@@ -208,7 +208,8 @@ function DesktopTable({
                       active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined
                     }
                     className={cn(
-                      'z-10 h-11 whitespace-nowrap border-b border-border bg-card px-3 text-start text-body-sm font-medium text-muted-foreground first:ps-5 last:pe-5 lg:sticky lg:px-4',
+                      // th: parchment gradient header (Figma "כותרת טבלה")
+                      'z-10 h-[50px] whitespace-nowrap border-b border-input bg-gradient-to-b from-secondary to-[#f1e8d6] px-3 text-start text-body-sm font-medium text-muted-foreground first:ps-5 last:pe-5 lg:sticky lg:px-4',
                       i === 0 && 'rounded-ss-lg',
                       i === hg.headers.length - 1 && 'rounded-se-lg',
                       meta?.className,
@@ -281,14 +282,15 @@ function DesktopTable({
                   data-index={virtual ? items[i]!.index : undefined}
                   ref={virtual ? virtualizer.measureElement : undefined}
                   onClick={(e) => isRowActivation(e) && onOpen(row.original)}
-                  className="group cursor-pointer transition-colors duration-fast hover:bg-secondary/60"
+                  // hover: warm row with a gold thread on the inline start edge
+                  className="group cursor-pointer transition-colors duration-fast hover:bg-secondary [&>td:first-child]:hover:shadow-[inset_-2px_0_0_hsl(var(--gold-500))]"
                   style={{ height: ROW_H }}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
                       className={cn(
-                        'border-b border-border px-3 py-2 align-middle text-table text-foreground first:ps-5 last:pe-5 group-last:border-b-0 lg:px-4',
+                        'border-b border-line px-3 py-2 align-middle text-table text-foreground first:ps-5 last:pe-5 group-last:border-b-0 lg:px-4',
                         cell.column.columnDef.meta?.className,
                       )}
                     >

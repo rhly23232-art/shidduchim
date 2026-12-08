@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Database, FlaskConical, LogIn, UserPlus } from 'lucide-react'
+import { Database, FlaskConical, LogIn, ShieldCheck, UserPlus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
@@ -195,14 +195,29 @@ export default function LoginPage() {
   const done = () => navigate(from, { replace: true })
 
   return (
-    <main className="grid min-h-[100dvh] place-items-center bg-background px-4 py-10">
-      <div className="w-full max-w-md">
+    <main className="relative min-h-[100dvh] overflow-hidden bg-background px-4 pb-10">
+      {/* רקע גיבור — ink hero with waves, two dashed rings behind the logo */}
+      <div aria-hidden className="surface-ink absolute inset-x-0 top-0 h-[300px] sm:h-[420px]">
+        <svg
+          viewBox="0 0 360 300"
+          className="absolute left-1/2 top-10 h-[300px] w-[360px] -translate-x-1/2 text-white/15"
+        >
+          <circle cx="135" cy="150" r="125" fill="none" stroke="currentColor" strokeDasharray="3 6" />
+          <circle cx="225" cy="150" r="125" fill="none" stroke="currentColor" strokeDasharray="3 6" />
+        </svg>
+      </div>
+      <div className="relative mx-auto w-full max-w-[460px] pt-12 sm:pt-[84px]">
         <div className="mb-8 flex flex-col items-center text-center">
-          <LogoMark className="size-12" />
-          <h1 className="mt-4 text-h1 text-foreground">{he.app.name}</h1>
-          <p className="mt-1 text-body text-muted-foreground">{he.app.tagline}</p>
+          <LogoMark className="size-14" />
+          <h1 className="mt-4 text-display text-on-dark">{he.app.name}</h1>
+          <p className="mt-1 text-body-lg text-on-dark-muted">{he.app.tagline}</p>
         </div>
-        <div className="rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
+        <div className="relative rounded-xl border border-border bg-card p-7 shadow-lg sm:p-8">
+          {/* stitch */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-1.5 rounded-[18px] border border-dashed border-gold-300"
+          />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={mode}
@@ -211,7 +226,7 @@ export default function LoginPage() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
             >
-              <h2 className="text-h2 text-foreground">
+              <h2 className="text-dialog text-foreground">
                 {mode === 'login' ? he.auth.loginTitle : he.auth.signupTitle}
               </h2>
               {backendMode() === 'host' && (
@@ -238,6 +253,10 @@ export default function LoginPage() {
           <Button variant="link" onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
             {mode === 'login' ? he.auth.toSignup : he.auth.toLogin}
           </Button>
+        </p>
+        <p className="mt-10 flex items-center justify-center gap-2 text-caption text-muted-foreground">
+          <ShieldCheck className="size-4" aria-hidden />
+          {he.auth.dataNote}
         </p>
       </div>
     </main>

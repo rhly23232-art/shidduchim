@@ -13,6 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Seal } from '@/components/ui/seal'
 import { useAuth } from '@/lib/auth'
 import { he } from '@/lib/strings.he'
 
@@ -32,9 +33,9 @@ export function UserMenu() {
       <DropdownMenu dir="rtl">
         <DropdownMenuTrigger
           aria-label={he.header.userMenu}
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-body font-semibold text-accent-foreground transition-colors duration-fast hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="shrink-0 rounded-full transition-transform duration-fast hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          {initial}
+          <Seal text={initial} tone="gold" size={40} />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60">
           <DropdownMenuLabel className="space-y-1">

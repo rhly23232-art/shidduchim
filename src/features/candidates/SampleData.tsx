@@ -51,8 +51,8 @@ export function SampleDataBanner() {
   if (!count || !dataApi.clearSampleData) return null
   return (
     <Alert
-      tone="info"
-      className="mb-4"
+      tone="gold"
+      className="mb-5"
       icon={<FlaskConical className="mt-0.5 size-4 shrink-0" aria-hidden />}
       action={
         <Button size="sm" variant="outline" loading={busy} onClick={() => setConfirm(true)}>

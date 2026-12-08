@@ -217,9 +217,9 @@ export async function sampleResumeBlob(c: StoredCandidate): Promise<Blob | null>
     ctx.direction = 'rtl'
     ctx.textAlign = 'right'
     ctx.fillStyle = '#ffffff'
-    ctx.font = 'bold 72px Heebo, Arial, sans-serif'
+    ctx.font = 'bold 72px Rubik, Arial, sans-serif'
     ctx.fillText(`${c.first_name} ${c.last_name}`, 1140, 135)
-    ctx.font = '34px Heebo, Arial, sans-serif'
+    ctx.font = '34px Rubik, Arial, sans-serif'
     ctx.fillStyle = '#e9e1cf'
     ctx.fillText('קורות חיים · לדוגמה בלבד', 1140, 195)
     const rows: [string, string | null | undefined][] = [
@@ -245,10 +245,10 @@ export async function sampleResumeBlob(c: StoredCandidate): Promise<Blob | null>
     for (const [k, v] of rows) {
       if (!v) continue
       ctx.fillStyle = '#6d665f'
-      ctx.font = '30px Heebo, Arial, sans-serif'
+      ctx.font = '30px Rubik, Arial, sans-serif'
       ctx.fillText(k, 1140, y)
       ctx.fillStyle = '#2b2622'
-      ctx.font = '40px Heebo, Arial, sans-serif'
+      ctx.font = '40px Rubik, Arial, sans-serif'
       ctx.fillText(v.length > 48 ? `${v.slice(0, 47)}…` : v, 1140, y + 52)
       ctx.strokeStyle = '#e6e0d4'
       ctx.beginPath()

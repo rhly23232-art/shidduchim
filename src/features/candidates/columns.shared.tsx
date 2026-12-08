@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Seal, initialsOf } from '@/components/ui/seal'
 import { Tooltip } from '@/components/ui/tooltip'
 import { ResumeActions } from '@/features/resumes/ResumeActions'
 import { PhotoActions } from '@/features/photos/PhotoActions'
@@ -45,15 +46,21 @@ export const Empty = () => (
 export const nameColumn = col.accessor((r) => fullName(r), {
   id: 'name',
   header: he.table.fullName,
-  meta: { sortKey: 'name', className: 'w-[15%]' },
+  meta: { sortKey: 'name', className: 'w-[18%]' },
   cell: ({ row }) => (
-    <div className="flex min-w-0 flex-col gap-1">
-      <span className="truncate font-medium text-foreground">{fullName(row.original)}</span>
-      {row.original.status !== 'active' && (
-        <span>
-          <StatusBadge status={row.original.status} />
-        </span>
-      )}
+    <div className="flex min-w-0 items-center gap-3">
+      <Seal
+        text={initialsOf(row.original.first_name, row.original.last_name)}
+        tone={row.original.gender}
+      />
+      <div className="flex min-w-0 flex-col gap-1">
+        <span className="truncate font-semibold text-foreground">{fullName(row.original)}</span>
+        {row.original.status !== 'active' && (
+          <span>
+            <StatusBadge status={row.original.status} />
+          </span>
+        )}
+      </div>
     </div>
   ),
 })
@@ -99,9 +106,10 @@ export const notesColumn = col.accessor('general_notes', {
 export const resumeColumn = col.display({
   id: 'resume',
   header: he.table.resume,
-  meta: { className: 'w-[13rem]' },
+  // photo + resume buttons need ~210px; wider column so they never spill onto the next one
+  meta: { className: 'w-[15.5rem]' },
   cell: ({ row }) => (
-    <div className="flex items-center gap-1">
+    <div className="flex min-w-0 flex-wrap items-center gap-1">
       <PhotoActions candidate={row.original} variant="compact" />
       <ResumeActions candidate={row.original} variant="compact" />
     </div>

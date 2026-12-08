@@ -138,7 +138,7 @@ export function AppShell() {
 
   return (
     <AppActionsContext.Provider value={actions}>
-      <div className="min-h-[100dvh] lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)]">
+      <div className="min-h-[100dvh] lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[80] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"

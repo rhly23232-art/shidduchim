@@ -3,61 +3,111 @@
 @tailwind utilities;
 
 /*
- * Design tokens — "Calm Productivity". HSL channels so Tailwind can apply alpha.
- * Documented in docs/DESIGN_SYSTEM.md. Never use raw colors in components.
+ * Design tokens — "דיו, קלף וחוט זהב" (ink, parchment & gold thread), from the Figma file
+ * "מערכת שידוכים — אפיון ועיצוב" · page "רכיבים ושפה עיצובית". HSL channels so Tailwind can
+ * apply alpha. Documented in docs/DESIGN_SYSTEM.md. Never use raw colors in components.
  */
 @layer base {
   :root {
-    /* Surfaces — soft warm beige */
-    --background: 40 38% 95.5%; /* app canvas — very light beige */
-    --card: 40 50% 99.2%; /* work surfaces, popovers, dialogs — warm white */
-    --secondary: 38 30% 92%; /* secondary background */
-    --secondary-hover: 36 24% 88%;
-    --muted: 38 30% 92%;
+    /* Parchment surfaces */
+    --background: 40 45% 92.2%; /* קלף/רקע #f4eee2 */
+    --card: 40 100% 98.2%; /* קלף/משטח #fffcf6 */
+    --secondary: 40 56% 93.7%; /* קלף/משטח-2 #f8f2e6 */
+    --secondary-hover: 39 45% 87.3%; /* קלף/משטח-3 #ede3d0 */
+    --muted: 40 56% 93.7%;
 
     /* Text */
-    --foreground: 28 12% 15%; /* warm near-black */
-    --muted-foreground: 30 7% 40%; /* warm grey (AA on card and beige) */
+    --foreground: 224 42% 14.1%; /* טקסט/ראשי #151d33 */
+    --muted-foreground: 223 17% 40.8%; /* טקסט/משני #56607a */
+    --dim-foreground: 222 13% 60.8%; /* טקסט/עמום #8e96a8 — decorative only */
 
-    /* Brand / interaction — greyish brown (taupe). No blue anywhere. */
-    --brand: 30 14% 50%; /* accent: indicators, focus, icons */
-    --primary: 28 14% 37%; /* filled buttons & links (AA with white text) */
-    --primary-hover: 28 15% 30%;
-    --primary-foreground: 40 50% 99%;
-    --accent: 35 32% 90%; /* selected / active tint */
-    --accent-foreground: 28 18% 29%;
-    --ring: 30 16% 48%;
+    /* Ink (dark navy) — primary actions, sidebar */
+    --ink-900: 223 45% 12.7%; /* #121a2f */
+    --ink-800: 222 41% 17.8%; /* #1b2640 */
+    --ink-600: 224 40% 28.6%; /* #2c3b66 */
+    --ink-500: 224 40% 34.1%; /* #34477a */
+    --primary: 224 40% 28.6%; /* links, filled buttons */
+    --primary-hover: 222 41% 17.8%;
+    --primary-foreground: 40 45% 92.2%; /* טקסט/על-כהה #f4eee2 */
+
+    /* Gold thread — accents, focus, active */
+    --gold-700: 37 55% 34.9%; /* #8a6428 — gold text */
+    --gold-600: 36 50% 40.8%; /* #9c7234 */
+    --gold-500: 36 46% 49.4%; /* #b88a44 */
+    --gold-400: 36 49% 58.6%; /* #c9a062 */
+    --gold-300: 40 59% 72.5%; /* #e2c690 */
+    --gold-100: 40 65% 87.8%; /* #f4e7cc */
+    --brand: 36 46% 49.4%;
+    --accent: 40 65% 87.8%;
+    --accent-foreground: 37 55% 34.9%;
+    --ring: 36 46% 49.4%;
+
+    /* Gender (seals, chips) */
+    --male: 224 40% 28.6%;
+    --male-soft: 223 35% 92.2%;
+    --female: 350 45% 32.9%; /* יין #7a2e3b */
+    --female-soft: 350 43% 91.8%;
+
+    /* On the dark sidebar */
+    --on-dark: 40 45% 92.2%;
+    --on-dark-muted: 222 15% 60%;
+    --nav-foreground: 221 19% 80.2%;
 
     /* Lines */
-    --border: 37 24% 87%; /* dividers, cards */
-    --input: 34 17% 79%; /* form control borders */
-    --input-hover: 32 13% 66%;
+    --border: 40 37% 84.3%; /* קלף/גבול-כרטיס #e6dcc8 */
+    --line: 39 41% 87.5%; /* קלף/קו-2 #ece3d2 — table rows */
+    --input: 39 38% 81.8%; /* קלף/קו #e2d6bf */
+    --input-hover: 36 49% 58.6%;
 
     /* Semantic */
-    --destructive: 0 58% 46%;
-    --destructive-hover: 0 58% 40%;
-    --destructive-soft: 4 62% 95%;
-    --success: 140 30% 30%;
-    --success-soft: 100 28% 92%;
-    --warning: 30 80% 30%;
-    --warning-soft: 38 80% 92%;
-    --warning-dot: 32 75% 52%;
-    --info: 28 22% 33%; /* informational — warm brown instead of blue */
-    --info-soft: 36 34% 91%;
-    --overlay: 28 15% 10%;
+    --destructive: 5 58% 43.7%; /* #b0392f */
+    --destructive-hover: 5 62% 37.8%;
+    --destructive-soft: 11 63% 91.6%;
+    --destructive-line: 10 49% 82.4%;
+    --success: 143 29% 34.9%;
+    --success-soft: 125 22% 90.4%;
+    --online: 142 29% 51.4%;
+    --warning: 36 75% 31%;
+    --warning-soft: 41 71% 87.6%;
+    --warning-dot: 30 68% 53.9%; /* תזכורת #d9893a */
+    --info: 224 40% 28.6%;
+    --info-soft: 223 35% 92.2%;
+    --overlay: 223 45% 12.7%;
 
-    /* Radius */
-    --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    /* Radius — רדיוס/בינוני 12 · גדול 16 · כרטיס 20 · חלון 24 */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
 
-    /* Elevation — minimal */
-    --shadow-sm: 0 1px 2px 0 hsl(28 15% 15% / 0.05);
-    --shadow-md: 0 1px 3px hsl(28 15% 15% / 0.05), 0 6px 16px -4px hsl(28 15% 15% / 0.1);
-    --shadow-lg: 0 2px 6px hsl(28 15% 15% / 0.05), 0 20px 44px -12px hsl(28 15% 15% / 0.2);
+    /* Elevation — עומק/משני · כרטיס · חלון */
+    --shadow-sm: 0 1px 2px 0 rgb(18 26 46 / 0.06);
+    --shadow-md: 0 1px 2px rgb(18 26 46 / 0.05), 0 14px 34px rgb(18 26 46 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.9);
+    --shadow-lg: 0 2px 6px rgb(18 26 46 / 0.08), 0 30px 70px -10px rgb(18 26 46 / 0.35);
+    --shadow-btn: 0 2px 5px rgb(18 26 46 / 0.22), 0 10px 22px rgb(18 26 46 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.18);
+    --shadow-gold: 0 3px 8px rgb(90 61 18 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.5);
+    --shadow-danger: 0 2px 6px rgb(90 26 18 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    --shadow-seal: 0 2px 6px rgb(18 26 46 / 0.24), inset 0 1px 1px rgb(255 255 255 / 0.35);
+    --shadow-nav: 0 6px 16px rgb(0 0 0 / 0.45), inset 0 1px 0 #fff;
+    --shadow-focus: 0 0 0 4px rgb(184 138 68 / 0.18);
+    --shadow-field: inset 0 1px 2px rgb(0 0 0 / 0.05);
+
+    /* Fills */
+    --fill-ink: linear-gradient(180deg, #2c3b66, #161f38); /* מילוי/דיו כפתור */
+    --fill-gold: linear-gradient(180deg, #d6ae66, #a97b37); /* מילוי/זהב */
+    --fill-gold-chip: linear-gradient(180deg, #e2be78, #b88a44); /* מילוי/זהב תג */
+    --fill-danger: linear-gradient(180deg, #c44a3e, #9c2e25); /* מילוי/מחיקה */
+    --fill-nav-active: linear-gradient(180deg, #fcf7ee, #eaddc3); /* מילוי/ניווט פעיל */
+    --fill-seal-male: linear-gradient(180deg, #34477a, #18223f);
+    --fill-seal-female: linear-gradient(180deg, #9c4152, #5e1f2b);
+    --fill-seal-gold: linear-gradient(180deg, #c99a50, #8a6428);
+    --fill-thread: linear-gradient(90deg, #2c3b66, #b88a44 55%, #7a2e3b); /* מילוי/קו זהב */
+    --fill-ink-hero: radial-gradient(120% 140% at 15% 0%, #2c3b66 0%, #1b2640 45%, #121a2f 100%);
 
     /* Layout (set at runtime) */
-    --header-h: 4rem;
+    --header-h: 4.5rem;
     --filterbar-h: 0px;
   }
 
@@ -73,10 +123,18 @@
   body {
     @apply bg-background font-sans text-body text-foreground antialiased;
     font-feature-settings: 'kern';
+    /* מרקם/גרעין קלף — a faint paper grain */
+    background-image: var(--grain-parchment);
   }
 
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  :root {
+    /* Textures are drawn in CSS (the Figma noise / wave fills, recreated). */
+    --grain-parchment: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    --waves-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22'%3E%3Cpath d='M0 11 C 8 3, 24 3, 32 11 S 56 19, 64 11' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'/%3E%3C/svg%3E");
   }
 
   ::selection {
@@ -131,5 +189,26 @@
 @layer utilities {
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+  /* Dark ink surface with the wave texture (sidebar, login hero) */
+  .surface-ink {
+    background-color: hsl(var(--ink-900));
+    background-image: var(--waves-ink), var(--fill-ink-hero);
+    background-size: 64px 22px, cover;
+  }
+  /* Gold-thread line along the top of a card or dialog */
+  .thread-top {
+    position: relative;
+  }
+  .thread-top::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: var(--fill-thread);
+    pointer-events: none;
   }
 }

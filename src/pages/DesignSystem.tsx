@@ -200,7 +200,7 @@ export default function DesignSystemPage() {
         </ul>
       </Section>
 
-      <Section id="type" title="טיפוגרפיה — Heebo">
+      <Section id="type" title="טיפוגרפיה — Rubik">
         <Card>
           <ul className="divide-y divide-border">
             {TYPE.map((t) => (

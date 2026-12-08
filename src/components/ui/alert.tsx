@@ -3,10 +3,12 @@ import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react'
 import type { HTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const alertVariants = cva('flex items-start gap-3 rounded-lg border px-4 py-3 text-body', {
+const alertVariants = cva('flex items-start gap-3 rounded-[16px] border px-5 py-4 text-body', {
   variants: {
     tone: {
       info: 'border-info/20 bg-info-soft text-foreground [&>svg]:text-info',
+      // the parchment-gold notice (sample data, reminders)
+      gold: 'border-gold-300 bg-gradient-to-b from-[#fbf2dd] to-[#f2e3bf] text-gold-700 shadow-sm [&>svg]:text-gold-600',
       success: 'border-success/20 bg-success-soft text-foreground [&>svg]:text-success',
       warning: 'border-warning/20 bg-warning-soft text-foreground [&>svg]:text-warning',
       destructive:
@@ -19,6 +21,7 @@ const alertVariants = cva('flex items-start gap-3 rounded-lg border px-4 py-3 te
 
 const ICONS = {
   info: Info,
+  gold: Info,
   success: CheckCircle2,
   warning: AlertTriangle,
   destructive: XCircle,
