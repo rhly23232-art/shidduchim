@@ -171,6 +171,14 @@ const ok = (cond, s) => {
   await page.waitForSelector('[role=dialog][data-state=open] h2:has-text("בדיקת עיצוב חדש")', {
     timeout: 8000,
   })
+  // family details load a moment after the card opens; wait for them (and the open animation)
+  await page
+    .locator('[role=dialog][data-state=open]')
+    .last()
+    .getByText('ר׳ אברהם')
+    .waitFor({ timeout: 8000 })
+    .catch(() => {})
+  await page.waitForTimeout(400)
   const t = await page.locator('[role=dialog][data-state=open]').last().innerText()
   ok(
     /צפת/.test(t) && /ויז׳ניץ/.test(t) && /ר׳ אברהם/.test(t),
