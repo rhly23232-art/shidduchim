@@ -33,9 +33,7 @@ export function Seal({
       )}
     >
       {ring && (
-        <span
-          className="pointer-events-none absolute inset-[9%] rounded-full border border-dashed border-gold-300/70"
-        />
+        <span className="pointer-events-none absolute inset-[9%] rounded-full border border-dashed border-gold-300/70" />
       )}
       <span className="relative">{text}</span>
     </span>

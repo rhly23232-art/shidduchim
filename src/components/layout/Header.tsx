@@ -17,8 +17,11 @@ export function Header({ title, onMenu, menuOpen, onSearch, onAdd }: Props) {
   const ref = useRef<HTMLElement>(null)
   useMeasureVar(ref, '--header-h')
   return (
-    <header ref={ref} className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-sm">
-      <div className="flex h-[72px] items-center gap-3 px-4 md:px-8">
+    <header
+      ref={ref}
+      className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-sm"
+    >
+      <div className="flex h-[72px] items-center gap-2 px-3 sm:gap-3 sm:px-4 md:px-8">
         <Button
           variant="ghost"
           size="icon-sm"
@@ -29,7 +32,7 @@ export function Header({ title, onMenu, menuOpen, onSearch, onAdd }: Props) {
         >
           <Menu className="size-5" />
         </Button>
-        <h1 className="min-w-0 truncate text-h1 text-foreground">{title}</h1>
+        <h1 className="min-w-0 truncate text-h2 text-foreground sm:text-h1">{title}</h1>
         <button
           type="button"
           onClick={onSearch}

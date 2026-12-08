@@ -17,7 +17,8 @@ export const DropdownMenuContent = forwardRef<
       align={align}
       collisionPadding={12}
       className={cn(
-        'z-50 min-w-[11rem] overflow-hidden rounded-lg border border-border bg-card p-1 text-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.98] data-[state=open]:zoom-in-[0.98]',
+        // the menu itself never shows a focus ring (its items do, by highlight)
+        'z-50 min-w-[11rem] overflow-hidden rounded-[16px] border border-border bg-card p-1.5 text-foreground shadow-lg focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.98] data-[state=open]:zoom-in-[0.98]',
         className,
       )}
       {...props}
@@ -33,7 +34,7 @@ export const DropdownMenuItem = forwardRef<
   <DropdownPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center gap-3 rounded-md px-3 py-2 text-body outline-none transition-colors duration-fast data-[disabled]:pointer-events-none data-[highlighted]:bg-secondary data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
+      'relative flex cursor-pointer select-none items-center gap-3 rounded-[10px] px-3 py-2.5 text-body outline-none transition-colors duration-fast data-[disabled]:pointer-events-none data-[highlighted]:bg-secondary data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
       destructive &&
         'text-destructive data-[highlighted]:bg-destructive-soft [&_svg]:text-destructive',
       className,

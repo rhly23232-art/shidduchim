@@ -70,7 +70,7 @@ DialogContent.displayName = 'DialogContent'
 export const DialogHeader = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex flex-col gap-1 border-b border-border bg-gradient-to-b from-secondary to-card px-7 pb-5 pe-20 pt-6',
+      'flex flex-col gap-1 border-b border-border bg-gradient-to-b from-secondary to-card px-5 pb-5 pe-16 pt-6 sm:px-7 sm:pe-20',
       className,
     )}
     {...props}
@@ -78,14 +78,14 @@ export const DialogHeader = ({ className, ...props }: HTMLAttributes<HTMLDivElem
 )
 export const DialogBody = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 py-6', className)}
+    className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7', className)}
     {...props}
   />
 )
 export const DialogFooter = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex flex-wrap items-center justify-end gap-2 border-t border-border bg-card px-7 py-5',
+      'flex flex-wrap items-center justify-end gap-2 border-t border-border bg-card px-5 py-5 sm:px-7',
       className,
     )}
     {...props}

@@ -87,10 +87,7 @@ function NavItem({
         const on = active ?? isActive
         return (
           <>
-            <span
-              className={cn('[&_svg]:size-5', on ? 'text-gold-600' : 'text-nav')}
-              aria-hidden
-            >
+            <span className={cn('[&_svg]:size-5', on ? 'text-gold-600' : 'text-nav')} aria-hidden>
               {icon}
             </span>
             {!collapsed && <span className="flex-1 truncate">{label}</span>}
@@ -159,10 +156,7 @@ export function Sidebar({
   const tab = tabParam === 'female' || tabParam === 'all' ? tabParam : 'male'
 
   return (
-    <nav
-      aria-label={he.nav.main}
-      className="surface-ink flex h-full flex-col text-on-dark"
-    >
+    <nav aria-label={he.nav.main} className="surface-ink flex h-full flex-col text-on-dark">
       <div
         className={cn(
           'flex h-[88px] shrink-0 items-center',
@@ -276,7 +270,7 @@ export function Sidebar({
               onChange={(e) => setQ(e.target.value)}
               placeholder={he.nav.quickFind}
               aria-label={he.nav.quickFind}
-              className="h-10 w-full rounded-md border border-white/15 bg-white/[0.04] pe-2 ps-9 text-body-sm text-on-dark placeholder:text-on-dark-muted transition-colors duration-fast hover:border-white/25 focus-visible:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/30 focus-visible:ring-offset-0"
+              className="h-10 w-full rounded-md border border-white/15 bg-white/[0.04] pe-2 ps-9 text-body-sm text-on-dark transition-colors duration-fast placeholder:text-on-dark-muted hover:border-white/25 focus-visible:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/30 focus-visible:ring-offset-0"
             />
           </div>
           <ul className="scroll-thin -mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-3">

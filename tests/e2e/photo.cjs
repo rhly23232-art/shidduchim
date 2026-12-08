@@ -7,13 +7,25 @@ const ok = (c, s) => {
   console.log(c ? '✓' : '✗', s)
   if (!c) fails++
 }
-const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.bmp', 'photo.avif', 'transparent.png', 'large.jpg']
+const FORMATS = [
+  'iphone.heic',
+  'photo.tiff',
+  'photo.webp',
+  'photo.gif',
+  'photo.bmp',
+  'photo.avif',
+  'transparent.png',
+  'large.jpg',
+]
 ;(async () => {
   const b = await chromium.launch()
   const page = await (await b.newContext({ viewport: { width: 1400, height: 900 } })).newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
-  page.on('console', (m) => m.type() === 'error' && /Warning:/.test(m.text()) && errors.push(m.text().slice(0, 160)))
+  page.on(
+    'console',
+    (m) => m.type() === 'error' && /Warning:/.test(m.text()) && errors.push(m.text().slice(0, 160)),
+  )
   await login(page)
   await page.goto(base + '/candidates?tab=all')
   await page.waitForSelector('tbody tr td:first-child >> text=/\\S/')
@@ -24,7 +36,7 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
   const rows = page.locator('tbody tr')
   for (let i = 0; i < FORMATS.length; i++) {
     const row = rows.nth(i)
-    const name = (await row.locator('td:first-child span.font-medium').innerText()).trim()
+    const name = (await row.locator('td:first-child [data-cell=name]').innerText()).trim()
     const existing = row.getByRole('button', { name: /פעולות תמונה עבור/ })
     if (await existing.count()) {
       await existing.click()
@@ -49,7 +61,7 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
 
   // ---- the stored file is a JPEG of at most 1600px
   const first = rows.first()
-  const firstName = (await first.locator('td:first-child span.font-medium').innerText()).trim()
+  const firstName = (await first.locator('td:first-child [data-cell=name]').innerText()).trim()
   const large = rows.nth(FORMATS.indexOf('large.jpg'))
   await large.getByRole('button', { name: /פעולות תמונה עבור/ }).click()
   await page.getByRole('menuitem', { name: 'הצגת התמונה' }).click()
@@ -58,9 +70,16 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
   await big.waitFor()
   await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await big.elementHandle())
   const dims = await big.evaluate((el) => [el.naturalWidth, el.naturalHeight])
-  ok(dims[0] === 1600 && dims[1] === 1067, 'large photo (3000×2000) stored at 1600×1067: ' + dims.join('×'))
+  ok(
+    dims[0] === 1600 && dims[1] === 1067,
+    'large photo (3000×2000) stored at 1600×1067: ' + dims.join('×'),
+  )
   await page.addScriptTag({ content: axeSrc })
-  const v = await page.evaluate(async () => (await window.axe.run('[role=dialog]', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.map((x) => x.id))
+  const v = await page.evaluate(async () =>
+    (
+      await window.axe.run('[role=dialog]', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })
+    ).violations.map((x) => x.id),
+  )
   ok(v.length === 0, 'axe: photo viewer ' + v.join(','))
   await page.keyboard.press('Escape')
 
@@ -72,15 +91,27 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
   ])
   await ch2.setFiles(fixture('photos/not-image.pdf'))
   await toastText('שמירת התמונה נכשלה').waitFor({ timeout: 8000 })
-  ok((await toastText('שמירת התמונה נכשלה').innerText()).includes('הקובץ אינו תמונה'), 'PDF is refused: "הקובץ אינו תמונה…"')
-  ok(await noPhotoRow.getByRole('button', { name: /העלאת תמונה/ }).isVisible(), 'row still has no photo')
+  ok(
+    (await toastText('שמירת התמונה נכשלה').innerText()).includes('הקובץ אינו תמונה'),
+    'PDF is refused: "הקובץ אינו תמונה…"',
+  )
+  ok(
+    await noPhotoRow.getByRole('button', { name: /העלאת תמונה/ }).isVisible(),
+    'row still has no photo',
+  )
 
   // ---- candidate card: same photo, replace, delete
   await first.getByRole('button', { name: new RegExp('לפרטים המלאים של ' + firstName) }).click()
   const card = page.locator('[role=dialog][data-state=open]').last()
   await card.getByRole('heading', { name: 'תמונה' }).waitFor()
-  ok(await card.getByText('iphone.jpg').isVisible(), 'candidate card shows the photo uploaded from the table (HEIC → iphone.jpg)')
-  const [ch3] = await Promise.all([page.waitForEvent('filechooser'), card.getByRole('button', { name: 'החלפת תמונה' }).click()])
+  ok(
+    await card.getByText('iphone.jpg').isVisible(),
+    'candidate card shows the photo uploaded from the table (HEIC → iphone.jpg)',
+  )
+  const [ch3] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    card.getByRole('button', { name: 'החלפת תמונה' }).click(),
+  ])
   await ch3.setFiles(fixture('photos/photo.webp'))
   await card.getByText('photo.jpg').waitFor({ timeout: 15000 })
   ok(true, 'replace from the card → new photo shown')
@@ -88,7 +119,10 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
   await page.getByRole('alertdialog').getByRole('button', { name: 'מחיקה' }).click()
   await card.getByText('גררו תמונה לכאן או לחצו לבחירה').waitFor({ timeout: 8000 })
   ok(true, 'delete from the card → empty photo area')
-  const [ch4] = await Promise.all([page.waitForEvent('filechooser'), card.getByRole('button', { name: /העלאת תמונה/ }).click()])
+  const [ch4] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    card.getByRole('button', { name: /העלאת תמונה/ }).click(),
+  ])
   ok(!!ch4, 'card upload area opens the file picker')
   await ch4.setFiles(fixture('photos/transparent.png'))
   await card.getByText('transparent.jpg').waitFor({ timeout: 15000 })
@@ -96,10 +130,23 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
 
   // ---- next to the resume in an idea card
   await page.goto(base + '/ideas')
-  await page.getByRole('list', { name: /רזומות המועמדים/ }).first().waitFor({ timeout: 10000 })
-  ok((await page.getByRole('list', { name: /רזומות המועמדים/ }).first().getByRole('button', { name: /תמונה/ }).count()) > 0, 'idea cards show the photo button next to the resume')
+  await page
+    .getByRole('list', { name: /רזומות המועמדים/ })
+    .first()
+    .waitFor({ timeout: 10000 })
+  ok(
+    (await page
+      .getByRole('list', { name: /רזומות המועמדים/ })
+      .first()
+      .getByRole('button', { name: /תמונה/ })
+      .count()) > 0,
+    'idea cards show the photo button next to the resume',
+  )
 
   ok(errors.length === 0, 'errors: ' + (errors.join(' | ') || 'none'))
   console.log(fails ? `FAILED ${fails}` : 'ALL PASSED')
   await b.close()
-})().catch((e) => { console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | ')); process.exit(1) })
+})().catch((e) => {
+  console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | '))
+  process.exit(1)
+})

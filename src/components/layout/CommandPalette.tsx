@@ -9,11 +9,12 @@ import { useCandidateIndex } from '@/hooks/useWorkspace'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { he } from '@/lib/strings.he'
 import { fullName } from '@/lib/utils'
+import { Seal, initialsOf } from '@/components/ui/seal'
 
 const item =
-  'flex cursor-pointer select-none items-center gap-3 rounded-lg px-3 py-3 text-body outline-none data-[selected=true]:bg-secondary [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground'
+  'flex cursor-pointer select-none items-center gap-3 rounded-[12px] px-3 py-2.5 text-body outline-none data-[selected=true]:bg-gradient-to-l data-[selected=true]:from-gold-100 data-[selected=true]:to-secondary [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground'
 const group =
-  '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground'
+  '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-gold-700'
 
 export function CommandPalette({
   open,
@@ -65,21 +66,30 @@ export function CommandPalette({
         <DialogOverlay />
         <DialogPrimitive.Content
           {...focus}
-          className="fixed left-1/2 top-[12vh] z-50 w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-lg border border-border bg-card shadow-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
+          className="fixed left-1/2 top-[12vh] z-50 w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-card shadow-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
         >
           <DialogPrimitive.Title className="sr-only">{he.palette.title}</DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
             {he.palette.placeholder}
           </DialogPrimitive.Description>
           <CommandPrimitive loop>
-            <div className="flex items-center gap-3 border-b border-border px-4">
-              <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              <CommandPrimitive.Input
-                value={q}
-                onValueChange={setQ}
-                placeholder={he.palette.placeholder}
-                className="h-14 w-full bg-transparent text-body-lg outline-none"
-              />
+            {/* the search field — always in its gold "focused" state (Figma) */}
+            <div className="p-3 pb-1">
+              <div className="flex items-center gap-3 rounded-md border-2 border-gold-500 bg-card px-3.5 shadow-focus">
+                <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+                <CommandPrimitive.Input
+                  value={q}
+                  onValueChange={setQ}
+                  placeholder={he.palette.placeholder}
+                  className="h-12 w-full bg-transparent text-body-lg outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                />
+                <kbd
+                  className="whitespace-nowrap rounded-[6px] border border-input bg-secondary px-1.5 py-0.5 font-sans text-tiny text-muted-foreground"
+                  dir="ltr"
+                >
+                  Ctrl K
+                </kbd>
+              </div>
             </div>
             <CommandPrimitive.List className="max-h-[60vh] overflow-y-auto overscroll-contain p-2">
               <CommandPrimitive.Empty className="py-10 text-center text-body text-muted-foreground">
@@ -94,8 +104,8 @@ export function CommandPalette({
                     onSelect={() => run(() => actions.openCandidate(c.id))}
                     className={item}
                   >
-                    {c.gender === 'male' ? <UserRound /> : <Users />}
-                    <span className="flex-1 truncate">{fullName(c)}</span>
+                    <Seal text={initialsOf(c.first_name, c.last_name)} tone={c.gender} />
+                    <span className="flex-1 truncate font-medium">{fullName(c)}</span>
                     <span className="tabular text-caption text-muted-foreground">
                       {[c.age, c.city].filter((x) => x !== null && x !== '').join(' · ')}
                     </span>

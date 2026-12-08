@@ -38,13 +38,18 @@ export function UserMenu() {
           <Seal text={initial} tone="gold" size={40} />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60">
-          <DropdownMenuLabel className="space-y-1">
-            <span className="block truncate text-body font-medium text-foreground">{display}</span>
-            {user.fullName && (
-              <span className="block truncate text-end" dir="ltr">
-                {user.email}
+          <DropdownMenuLabel className="flex items-center gap-3">
+            <Seal text={initial} tone="gold" size={40} />
+            <span className="min-w-0 space-y-0.5">
+              <span className="block truncate text-body font-semibold text-foreground">
+                {display}
               </span>
-            )}
+              {user.fullName && (
+                <span className="block truncate text-end" dir="ltr">
+                  {user.email}
+                </span>
+              )}
+            </span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => setDialog('switch')}>

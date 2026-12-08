@@ -35,7 +35,7 @@ const ok = (cond, s) => {
       )
   }
   const names = async () =>
-    await page.locator('tbody tr td:first-child span.font-medium').allInnerTexts()
+    await page.locator('tbody tr td:first-child [data-cell=name]').allInnerTexts()
   const waitRows = () => page.waitForSelector('tbody tr td:first-child >> text=/\\S/')
 
   // ---- login
@@ -171,10 +171,21 @@ const ok = (cond, s) => {
   await page.waitForSelector('[role=dialog][data-state=open] h2:has-text("בדיקת עיצוב חדש")', {
     timeout: 8000,
   })
+  // family details load a moment after the card opens; wait for them (and the open animation)
+  await page
+    .locator('[role=dialog][data-state=open]')
+    .last()
+    .getByText('ר׳ אברהם')
+    .waitFor({ timeout: 8000 })
+    .catch(() => {})
+  await page.waitForTimeout(400)
   const t = await page.locator('[role=dialog][data-state=open]').last().innerText()
   ok(
     /צפת/.test(t) && /ויז׳ניץ/.test(t) && /ר׳ אברהם/.test(t),
-    'create: saved & opened detail with all fields' + (/צפת/.test(t) && /ויז׳ניץ/.test(t) && /ר׳ אברהם/.test(t) ? '' : ' :: ' + t.replace(/\n/g, ' | ').slice(0, 600)),
+    'create: saved & opened detail with all fields' +
+      (/צפת/.test(t) && /ויז׳ניץ/.test(t) && /ר׳ אברהם/.test(t)
+        ? ''
+        : ' :: missing ' + ['צפת', 'ויז׳ניץ', 'ר׳ אברהם'].filter((x) => !t.includes(x)).join(', ')),
   )
   await axe('detail', '[role=dialog]')
 
@@ -276,12 +287,21 @@ const ok = (cond, s) => {
   await page.keyboard.press('Escape')
   await page.waitForTimeout(300)
   // desktop: the sidebar is pinned open — no collapse button, full width with labels
-  ok(!(await page.getByRole('button', { name: /פתיחת תפריט|סגירת תפריט/ }).isVisible()), 'desktop: no collapse button')
+  ok(
+    !(await page.getByRole('button', { name: /פתיחת תפריט|סגירת תפריט/ }).isVisible()),
+    'desktop: no collapse button',
+  )
   const sideW = (await page.locator('#app-sidebar').boundingBox()).width
-  ok(sideW > 250 && (await page.locator('#app-sidebar').innerText()).includes('בחורות'), 'desktop: sidebar pinned open with labels (' + Math.round(sideW) + 'px)')
+  ok(
+    sideW > 250 && (await page.locator('#app-sidebar').innerText()).includes('בחורות'),
+    'desktop: sidebar pinned open with labels (' + Math.round(sideW) + 'px)',
+  )
   await page.getByRole('button', { name: 'תפריט משתמש' }).click()
   await page.waitForTimeout(300)
-  ok(!(await page.getByRole('menuitem', { name: /מערכת העיצוב/ }).count()), 'user menu no longer lists the design system')
+  ok(
+    !(await page.getByRole('menuitem', { name: /מערכת העיצוב/ }).count()),
+    'user menu no longer lists the design system',
+  )
   await page.keyboard.press('Escape')
   await page.goto(base + '/design-system')
   await page.waitForTimeout(800)

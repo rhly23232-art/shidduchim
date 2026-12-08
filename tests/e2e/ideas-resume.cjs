@@ -9,7 +9,10 @@ const ok = (c, s) => {
 }
 const pdf = (name, text) => {
   const p = art(name)
-  fs.writeFileSync(p, `%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\n% ${text}\ntrailer<</Root 1 0 R>>\n%%EOF\n`)
+  fs.writeFileSync(
+    p,
+    `%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\n% ${text}\ntrailer<</Root 1 0 R>>\n%%EOF\n`,
+  )
   return p
 }
 ;(async () => {
@@ -23,7 +26,9 @@ const pdf = (name, text) => {
 
   // A fresh idea linked to one בחור, so the test does not depend on seed state.
   await page.getByRole('button', { name: 'רעיון חדש' }).first().click()
-  const dlg = page.locator('[role=dialog][data-state=open]').filter({ has: page.getByLabel(/כותרת/) })
+  const dlg = page
+    .locator('[role=dialog][data-state=open]')
+    .filter({ has: page.getByLabel(/כותרת/) })
   const title = 'בדיקת רזומה ' + Date.now()
   await dlg.getByLabel(/כותרת/).fill(title)
   await dlg.locator('#idea-male').click()
@@ -35,7 +40,13 @@ const pdf = (name, text) => {
 
   const card = page.locator('main li', { hasText: title }).first()
   const list = card.getByRole('list', { name: /רזומות המועמדים/ })
-  ok(await list.waitFor({ timeout: 10000 }).then(() => true, () => false), 'idea card shows a resume row for the linked candidate')
+  ok(
+    await list.waitFor({ timeout: 10000 }).then(
+      () => true,
+      () => false,
+    ),
+    'idea card shows a resume row for the linked candidate',
+  )
   const row = list.locator('li').first()
   const name = (await row.locator('button').first().innerText()).trim()
 
@@ -49,7 +60,9 @@ const pdf = (name, text) => {
   ok((await row.innerText()).includes('אין רזומה'), `"${name}" starts without a resume`)
 
   // Upload
-  await row.locator('input[type=file]:not([data-photo-input])').setInputFiles(pdf('idea-a.pdf', 'first'))
+  await row
+    .locator('input[type=file]:not([data-photo-input])')
+    .setInputFiles(pdf('idea-a.pdf', 'first'))
   await row.getByText('idea-a.pdf').waitFor({ timeout: 15000 })
   ok(true, 'upload from the idea card → file name shown in the card')
 
@@ -62,10 +75,15 @@ const pdf = (name, text) => {
   await detail.waitFor({ state: 'hidden' })
 
   // Replace (asks for confirmation)
-  await row.locator('input[type=file]:not([data-photo-input])').setInputFiles(pdf('idea-b.pdf', 'second'))
+  await row
+    .locator('input[type=file]:not([data-photo-input])')
+    .setInputFiles(pdf('idea-b.pdf', 'second'))
   const confirm = page.getByRole('alertdialog')
   await confirm.waitFor()
-  ok((await confirm.innerText()).includes('idea-b.pdf'), 'replace asks for confirmation naming the new file')
+  ok(
+    (await confirm.innerText()).includes('idea-b.pdf'),
+    'replace asks for confirmation naming the new file',
+  )
   await confirm.getByRole('button', { name: /החלפה/ }).click()
   await row.getByText('idea-b.pdf').waitFor({ timeout: 15000 })
   ok(!(await row.innerText()).includes('idea-a.pdf'), 'after replace → only the new file is shown')
@@ -93,7 +111,13 @@ const pdf = (name, text) => {
   await dlg.getByRole('button', { name: 'שמירה' }).click()
   await dlg.waitFor({ state: 'hidden' })
   const hint = card.getByRole('button', { name: /קשרו בחור או בחורה/ })
-  ok(await hint.waitFor({ timeout: 10000 }).then(() => true, () => false), 'unlinked idea shows the link hint')
+  ok(
+    await hint.waitFor({ timeout: 10000 }).then(
+      () => true,
+      () => false,
+    ),
+    'unlinked idea shows the link hint',
+  )
   await hint.click()
   ok(await dlg.isVisible(), 'the hint opens the idea editor')
   await page.keyboard.press('Escape')
@@ -101,4 +125,7 @@ const pdf = (name, text) => {
   ok(errors.length === 0, 'errors: ' + (errors.join(' | ') || 'none'))
   console.log(fails ? `FAILED ${fails}` : 'ALL PASSED')
   await b.close()
-})().catch((e) => { console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | ')); process.exit(1) })
+})().catch((e) => {
+  console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | '))
+  process.exit(1)
+})

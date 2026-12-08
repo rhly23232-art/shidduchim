@@ -54,7 +54,9 @@ export const nameColumn = col.accessor((r) => fullName(r), {
         tone={row.original.gender}
       />
       <div className="flex min-w-0 flex-col gap-1">
-        <span className="truncate font-semibold text-foreground">{fullName(row.original)}</span>
+        <span data-cell="name" className="truncate font-semibold text-foreground">
+          {fullName(row.original)}
+        </span>
         {row.original.status !== 'active' && (
           <span>
             <StatusBadge status={row.original.status} />

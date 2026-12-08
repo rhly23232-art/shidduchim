@@ -31,7 +31,13 @@ export function LogoMark({ className }: { className?: string }) {
   )
 }
 
-export function Logo({ subtitle = true, onDark = false }: { subtitle?: boolean; onDark?: boolean }) {
+export function Logo({
+  subtitle = true,
+  onDark = false,
+}: {
+  subtitle?: boolean
+  onDark?: boolean
+}) {
   return (
     <div className="flex items-center gap-3">
       <LogoMark />
@@ -40,7 +46,9 @@ export function Logo({ subtitle = true, onDark = false }: { subtitle?: boolean; 
           {he.app.name}
         </p>
         {subtitle && (
-          <p className={cn('text-caption', onDark ? 'text-on-dark-muted' : 'text-muted-foreground')}>
+          <p
+            className={cn('text-caption', onDark ? 'text-on-dark-muted' : 'text-muted-foreground')}
+          >
             {he.app.tagline}
           </p>
         )}

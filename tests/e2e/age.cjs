@@ -13,7 +13,10 @@ const ok = (c, s) => {
   page.on('pageerror', (e) => errors.push(e.message))
   await login(page)
   const name = 'בדיקת גיל ' + [...String(Date.now()).slice(-5)].map((d) => 'אבגדהוזחטי'[d]).join('')
-  const form = () => page.locator('[role=dialog][data-state=open]').filter({ has: page.locator('input[name=full_name]') })
+  const form = () =>
+    page
+      .locator('[role=dialog][data-state=open]')
+      .filter({ has: page.locator('input[name=full_name]') })
   const ageInput = () => form().getByLabel('גיל', { exact: true })
   const row = async () => {
     await page.goto(base + '/candidates?tab=male&q=' + encodeURIComponent(name))
@@ -33,13 +36,22 @@ const ok = (c, s) => {
   await ageInput().fill('15')
   await page.getByRole('button', { name: 'שמירה' }).click()
   await page.waitForTimeout(300)
-  ok((await form().innerText()).includes('הגיל צריך להיות בין 16 ל-70'), 'age out of range is refused')
+  ok(
+    (await form().innerText()).includes('הגיל צריך להיות בין 16 ל-70'),
+    'age out of range is refused',
+  )
   await ageInput().fill('23')
   await page.addScriptTag({ content: axeSrc })
-  const v = await page.evaluate(async () => (await window.axe.run('[role=dialog]', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.map((x) => x.id))
+  const v = await page.evaluate(async () =>
+    (
+      await window.axe.run('[role=dialog]', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })
+    ).violations.map((x) => x.id),
+  )
   ok(v.length === 0, 'axe: form with the age box ' + v.join(','))
   await page.getByRole('button', { name: 'שמירה' }).click()
-  await page.waitForSelector(`[role=dialog][data-state=open] h2:has-text("${name}")`, { timeout: 8000 })
+  await page.waitForSelector(`[role=dialog][data-state=open] h2:has-text("${name}")`, {
+    timeout: 8000,
+  })
   ok(true, 'saved with an age and no birth date')
   await page.keyboard.press('Escape')
   let r = await row()
@@ -47,11 +59,16 @@ const ok = (c, s) => {
 
   // ---- age filter includes typed ages
   await page.goto(base + '/candidates?tab=male&ageMin=23&ageMax=23&q=' + encodeURIComponent(name))
-  await page.waitForSelector('tbody tr td:first-child >> text=/\\S/', { timeout: 8000 }).catch(() => {})
+  await page
+    .waitForSelector('tbody tr td:first-child >> text=/\\S/', { timeout: 8000 })
+    .catch(() => {})
   ok((await page.locator('tbody tr').count()) === 1, 'age filter 23–23 finds the candidate')
   await page.goto(base + '/candidates?tab=male&ageMin=24&ageMax=30&q=' + encodeURIComponent(name))
   await page.waitForTimeout(1200)
-  ok((await page.locator('tbody tr', { hasText: name }).count()) === 0, 'age filter 24–30 excludes it')
+  ok(
+    (await page.locator('tbody tr', { hasText: name }).count()) === 0,
+    'age filter 24–30 excludes it',
+  )
 
   // ---- edit: the typed age is shown; a birth date replaces it
   r = await row()
@@ -63,13 +80,18 @@ const ok = (c, s) => {
   await page.locator('input[name=birth_date]').fill('2000-01-01')
   await page.waitForTimeout(300)
   const exp = String(new Date().getFullYear() - 2000)
-  ok((await ageInput().inputValue()) === exp && (await ageInput().getAttribute('readonly')) !== null,
-    'with a birth date the age is computed and read-only: ' + (await ageInput().inputValue()))
+  ok(
+    (await ageInput().inputValue()) === exp && (await ageInput().getAttribute('readonly')) !== null,
+    'with a birth date the age is computed and read-only: ' + (await ageInput().inputValue()),
+  )
   await page.getByRole('button', { name: 'שמירה' }).click()
   await page.waitForTimeout(1200)
   await page.keyboard.press('Escape').catch(() => {})
   r = await row()
-  ok((await r.locator('td:nth-child(2)').innerText()).trim() === exp, 'table shows the age from the birth date')
+  ok(
+    (await r.locator('td:nth-child(2)').innerText()).trim() === exp,
+    'table shows the age from the birth date',
+  )
 
   // ---- clean up
   await r.getByRole('button', { name: new RegExp('פעולות נוספות עבור ' + name) }).click()
@@ -80,4 +102,7 @@ const ok = (c, s) => {
   ok(errors.length === 0, 'errors: ' + (errors.join(' | ') || 'none'))
   console.log(fails ? `FAILED ${fails}` : 'ALL PASSED')
   await b.close()
-})().catch((e) => { console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | ')); process.exit(1) })
+})().catch((e) => {
+  console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | '))
+  process.exit(1)
+})

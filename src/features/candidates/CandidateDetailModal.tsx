@@ -11,6 +11,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { IconBadge } from '@/components/ui/icon-badge'
+import { Seal, initialsOf } from '@/components/ui/seal'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip } from '@/components/ui/tooltip'
 import {
@@ -48,7 +50,9 @@ function Item({ label, value, wide }: { label: string; value: Value; wide?: bool
   return (
     <div className={wide ? 'min-w-0 min-[420px]:col-span-2' : 'min-w-0'}>
       <dt className="text-caption font-medium text-muted-foreground">{label}</dt>
-      <dd className="mt-1 whitespace-pre-line break-words text-body text-foreground">{value}</dd>
+      <dd className="mt-1 whitespace-pre-line break-words text-body font-medium text-foreground">
+        {value}
+      </dd>
     </div>
   )
 }
@@ -71,13 +75,10 @@ function Section({
       aria-labelledby={`sec-${index}`}
       className="border-t border-border pt-5 first:border-t-0 first:pt-0"
     >
-      <h3 id={`sec-${index}`} className="mb-4 flex items-center gap-2 text-h4 text-foreground">
-        <span
-          className="grid size-7 place-items-center rounded-md bg-secondary text-muted-foreground"
-          aria-hidden
-        >
+      <h3 id={`sec-${index}`} className="mb-4 flex items-center gap-2.5 text-h3 text-foreground">
+        <IconBadge tone="soft" size={32}>
           {icon}
-        </span>
+        </IconBadge>
         {title}
       </h3>
       <dl className="grid grid-cols-1 gap-x-6 gap-y-4 min-[420px]:grid-cols-2">{children}</dl>
@@ -268,21 +269,29 @@ export function CandidateDetailModal({ id, preview, onClose, onEdit, onDelete }:
       <DialogContent className="max-w-3xl">
         {c ? (
           <>
-            <DialogHeader className="gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <DialogTitle className="text-h1">{fullName(c)}</DialogTitle>
-                <StatusBadge status={c.status} hideActive={false} />
+            <DialogHeader className="flex-row items-center gap-4">
+              <Seal
+                text={initialsOf(c.first_name, c.last_name)}
+                tone={c.gender}
+                size={56}
+                className="max-sm:hidden"
+              />
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <DialogTitle className="text-h1">{fullName(c)}</DialogTitle>
+                  <StatusBadge status={c.status} hideActive={false} />
+                </div>
+                <DialogDescription>
+                  {[
+                    he.gender[c.gender],
+                    c.age !== null ? `${he.table.age} ${c.age}` : null,
+                    c.city,
+                    c.institution,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </DialogDescription>
               </div>
-              <DialogDescription>
-                {[
-                  he.gender[c.gender],
-                  c.age !== null ? `${he.table.age} ${c.age}` : null,
-                  c.city,
-                  c.institution,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </DialogDescription>
             </DialogHeader>
             <DialogBody>
               <DetailSections c={c} full={full} />

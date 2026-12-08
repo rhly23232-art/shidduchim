@@ -202,8 +202,22 @@ export default function LoginPage() {
           viewBox="0 0 360 300"
           className="absolute left-1/2 top-10 h-[300px] w-[360px] -translate-x-1/2 text-white/15"
         >
-          <circle cx="135" cy="150" r="125" fill="none" stroke="currentColor" strokeDasharray="3 6" />
-          <circle cx="225" cy="150" r="125" fill="none" stroke="currentColor" strokeDasharray="3 6" />
+          <circle
+            cx="135"
+            cy="150"
+            r="125"
+            fill="none"
+            stroke="currentColor"
+            strokeDasharray="3 6"
+          />
+          <circle
+            cx="225"
+            cy="150"
+            r="125"
+            fill="none"
+            stroke="currentColor"
+            strokeDasharray="3 6"
+          />
         </svg>
       </div>
       <div className="relative mx-auto w-full max-w-[460px] pt-12 sm:pt-[84px]">

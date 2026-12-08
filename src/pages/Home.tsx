@@ -21,7 +21,7 @@ function Deco() {
 
 function Enter() {
   return (
-    <span className="flex items-center gap-1.5 text-button text-gold-600" aria-hidden>
+    <span className="flex items-center gap-1.5 text-button text-gold-700" aria-hidden>
       {he.home.enter}
       <ChevronLeft className="size-4 transition-transform duration-fast group-hover:-translate-x-1" />
     </span>

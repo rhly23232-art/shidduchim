@@ -31,7 +31,7 @@
     --primary-foreground: 40 45% 92.2%; /* טקסט/על-כהה #f4eee2 */
 
     /* Gold thread — accents, focus, active */
-    --gold-700: 37 55% 34.9%; /* #8a6428 — gold text */
+    --gold-700: 37 57% 31.2%; /* #7d5a22 — gold text (Figma #8a6428, darkened for AA contrast) */
     --gold-600: 36 50% 40.8%; /* #9c7234 */
     --gold-500: 36 46% 49.4%; /* #b88a44 */
     --gold-400: 36 49% 58.6%; /* #c9a062 */
@@ -39,7 +39,7 @@
     --gold-100: 40 65% 87.8%; /* #f4e7cc */
     --brand: 36 46% 49.4%;
     --accent: 40 65% 87.8%;
-    --accent-foreground: 37 55% 34.9%;
+    --accent-foreground: 37 57% 31.2%;
     --ring: 36 46% 49.4%;
 
     /* Gender (seals, chips) */
@@ -194,12 +194,12 @@
   .surface-ink {
     background-color: hsl(var(--ink-900));
     background-image: var(--waves-ink), var(--fill-ink-hero);
-    background-size: 64px 22px, cover;
+    background-size:
+      64px 22px,
+      cover;
   }
   /* Gold-thread line along the top of a card or dialog */
-  .thread-top {
-    position: relative;
-  }
+  /* the element must already be positioned (fixed / absolute / relative) */
   .thread-top::before {
     content: '';
     position: absolute;

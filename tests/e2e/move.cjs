@@ -14,7 +14,9 @@ const ok = (c, s) => {
   await login(page)
   const open = async (tab, q) => {
     await page.goto(base + `/candidates?tab=${tab}` + (q ? '&q=' + encodeURIComponent(q) : ''))
-    await page.waitForSelector('tbody tr td:first-child >> text=/\\S/', { timeout: 10000 }).catch(() => {})
+    await page
+      .waitForSelector('tbody tr td:first-child >> text=/\\S/', { timeout: 10000 })
+      .catch(() => {})
     await page.waitForTimeout(300)
   }
   const inTable = async (tab, name) => {
@@ -36,17 +38,26 @@ const ok = (c, s) => {
   // ---- drag a בחור onto the בחורות tab
   await open('male')
   const row = page.locator('tbody tr').first()
-  const name = (await row.locator('td:first-child span.font-medium').innerText()).trim()
+  const name = (await row.locator('td:first-child [data-cell=name]').innerText()).trim()
   const femaleTab = page.getByRole('tab', { name: 'בחורות' })
   const maleTab = page.getByRole('tab', { name: 'בחורים' })
   await drag(row, femaleTab, async () => {
     const cls = await femaleTab.getAttribute('class')
     ok(/bg-accent/.test(cls) && /outline-brand/.test(cls), 'hovered opposite tab is highlighted')
-    ok(!/outline-brand|outline-dashed/.test((await maleTab.getAttribute('class')) || ''), 'same-gender tab is not a target')
+    ok(
+      !/outline-brand|outline-dashed/.test((await maleTab.getAttribute('class')) || ''),
+      'same-gender tab is not a target',
+    )
   })
   await toast().waitFor({ timeout: 8000 })
-  ok((await toast().innerText()).includes(`${name} הועבר/ה לטבלת הבחורות`), 'toast confirms the move: ' + name)
-  ok(/animate-drop-flash/.test((await femaleTab.getAttribute('class')) || ''), 'target flashes after the drop')
+  ok(
+    (await toast().innerText()).includes(`${name} הועבר/ה לטבלת הבחורות`),
+    'toast confirms the move: ' + name,
+  )
+  ok(
+    /animate-drop-flash/.test((await femaleTab.getAttribute('class')) || ''),
+    'target flashes after the drop',
+  )
   await page.waitForTimeout(800)
   ok((await page.locator('tbody tr', { hasText: name }).count()) === 0, 'row left the בחורים table')
 
@@ -59,13 +70,19 @@ const ok = (c, s) => {
   await open('male', name)
   const side = page.locator('nav a', { hasText: 'בחורות' }).first()
   await drag(page.locator('tbody tr', { hasText: name }).first(), side)
-  await page.locator('[data-sonner-toast]', { hasText: 'הועבר/ה לטבלת הבחורות' }).last().waitFor({ timeout: 8000 })
+  await page
+    .locator('[data-sonner-toast]', { hasText: 'הועבר/ה לטבלת הבחורות' })
+    .last()
+    .waitFor({ timeout: 8000 })
   ok(await inTable('female', name), 'drag to sidebar → appears in the בחורות table')
 
   // ---- keyboard / menu path back
   await page.getByRole('button', { name: new RegExp('פעולות נוספות עבור ' + name) }).click()
   await page.getByRole('menuitem', { name: 'העברה לטבלת הבחורים' }).click()
-  await page.locator('[data-sonner-toast]', { hasText: 'הועבר/ה לטבלת הבחורים' }).last().waitFor({ timeout: 8000 })
+  await page
+    .locator('[data-sonner-toast]', { hasText: 'הועבר/ה לטבלת הבחורים' })
+    .last()
+    .waitFor({ timeout: 8000 })
   ok(await inTable('male', name), 'row menu → moved back to בחורים')
 
   // ---- history records the change
@@ -78,4 +95,7 @@ const ok = (c, s) => {
   ok(errors.length === 0, 'errors: ' + (errors.join(' | ') || 'none'))
   console.log(fails ? `FAILED ${fails}` : 'ALL PASSED')
   await b.close()
-})().catch((e) => { console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | ')); process.exit(1) })
+})().catch((e) => {
+  console.error('FAIL', e.message.split('\n').slice(0, 3).join(' | '))
+  process.exit(1)
+})
