@@ -72,3 +72,14 @@ npx supabase secrets set ALLOWED_ORIGINS=https://your-app-domain
 - **קוד:** פריסה מחדש של build קודם (כל commit ב-`main` ניתן לבנייה). נקודות שמירה: הענפים `backup/pre-design-system` ו-`backup/before-changes-review`.
 - **מסד:** המיגרציות מוסיפות טבלאות, עמודות ופונקציות בלבד. גרסת לקוח ישנה ממשיכה לעבוד מול הסכמה החדשה. לכן ברוב המקרים rollback של קוד מספיק, בלי לגעת במסד. שחזור מסד מלא נעשה מהגיבוי של צעד 1.
 - **Edge Function:** ‏`functions deploy` מגרסה קודמת, או הסרת הסוד `RESEND_API_KEY` לניתוק מיידי. האפליקציה תמשיך להציע mailto.
+
+## 7. הסביבה ב-Supabase וב-Cloudflare
+
+- פרויקט Supabase: ‏`shidduchim` (‏`mnqrwwhrxilzlcwlaseb`, פרנקפורט).
+- המסד הוקם בשתי מיגרציות מאוחדות (`schema_tables_and_rls`, ‏`functions_and_storage`) השקולות לתשע המיגרציות שבתיקייה. **אין להריץ מולו `supabase db push`** לפני סימון המיגרציות הקיימות כמוחלות (`supabase migration repair`).
+- build ל-Cloudflare: כתובות נקיות (לא hash), עם משתני `VITE_SUPABASE_*`:
+  ```bash
+  npx vite build --base=/
+  ```
+- ב-Supabase ← Authentication ← URL Configuration יש להגדיר את כתובת האתר כ-Site URL, ואת `<כתובת האתר>/reset-password` כ-Redirect URL.
+- שירות המייל המובנה של Supabase מיועד לבדיקות בלבד ושולח רק לחברי הארגון. להרשמה של אחרים ולאיפוס סיסמה נדרש SMTP משלכם.

@@ -51,6 +51,10 @@ export const signupSchema = z.object({
   password: z.string().min(8, v.passwordMin),
 })
 export type SignupValues = z.infer<typeof signupSchema>
+export const forgotSchema = loginSchema.pick({ email: true })
+export type ForgotValues = z.infer<typeof forgotSchema>
+export const newPasswordSchema = signupSchema.pick({ password: true })
+export type NewPasswordValues = z.infer<typeof newPasswordSchema>
 
 // ---------- candidate form ------------------------------------------------------
 export const educationEntrySchema = z.object({

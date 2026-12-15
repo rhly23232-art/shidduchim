@@ -27,6 +27,10 @@ export interface AuthApi {
   signIn(email: string, password: string): Promise<AppUser>
   signUp(email: string, password: string, fullName: string): Promise<SignUpResult>
   signOut(): Promise<void>
+  /** Sends a "choose a new password" mail. Missing = not supported by this backend. */
+  requestPasswordReset?(email: string): Promise<void>
+  /** Sets a new password for the signed-in user (after opening the link in the mail). */
+  updatePassword?(password: string): Promise<void>
   /** Database mode: whether any matchmaker account exists yet (first visit → sign-up). */
   hasAccounts?(): Promise<boolean>
   /**

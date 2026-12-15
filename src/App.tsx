@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from '@/lib/auth'
 import { installGlobalHandlers, logError } from '@/lib/log'
 import { he } from '@/lib/strings.he'
 import LoginPage from '@/pages/Login'
+import ResetPasswordPage from '@/pages/ResetPassword'
 
 const AppShell = lazy(() =>
   import('@/components/layout/AppShell').then((m) => ({ default: m.AppShell })),
@@ -107,6 +108,7 @@ export default function App() {
                   <Suspense fallback={<FullScreenLoader />}>
                     <Routes>
                       <Route path="/login" element={<LoginPage />} />
+                      <Route path="/reset-password" element={<ResetPasswordPage />} />
                       <Route
                         element={
                           <Protected>
