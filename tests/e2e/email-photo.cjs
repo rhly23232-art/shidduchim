@@ -36,7 +36,7 @@ const ok = (c, s) => {
   await page.waitForSelector('tbody tr td:first-child >> text=/\\S/')
   // the first sample candidate has a resume; give him a photo
   const row = page.locator('tbody tr').first()
-  const name = (await row.locator('td:first-child span.font-medium').innerText()).trim()
+  const name = (await row.locator('td:first-child [data-cell=name]').innerText()).trim()
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),
     row.getByRole('button', { name: /העלאת תמונה/ }).click(),
@@ -87,7 +87,7 @@ const ok = (c, s) => {
 
   // ---- a candidate without a photo: no photo line, nothing extra sent
   const other = page.locator('tbody tr').nth(1)
-  const otherName = (await other.locator('td:first-child span.font-medium').innerText()).trim()
+  const otherName = (await other.locator('td:first-child [data-cell=name]').innerText()).trim()
   await other.getByRole('button', { name: `שליחה במייל — ${otherName}` }).click()
   const dlg3 = page.locator('[role=dialog][data-state=open]').last()
   await dlg3.getByText('קובץ מצורף', { exact: false }).first().waitFor()

@@ -38,6 +38,13 @@ export function emptyToNull(v: string | null | undefined): string | null {
   return t === '' ? null : t
 }
 
+/** "י.כ" — initials for the seal avatars. */
+export function initials(first: string, last: string): string {
+  const a = first.trim().charAt(0)
+  const b = last.trim().charAt(0)
+  return a && b ? `${a}.${b}` : a || b || '?'
+}
+
 export function fullName(c: { first_name: string; last_name: string }): string {
   return `${c.first_name} ${c.last_name}`.trim()
 }

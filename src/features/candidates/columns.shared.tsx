@@ -8,13 +8,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Seal } from '@/components/ui/seal'
 import { Tooltip } from '@/components/ui/tooltip'
 import { ResumeActions } from '@/features/resumes/ResumeActions'
 import { PhotoActions } from '@/features/photos/PhotoActions'
 import type { SortKey } from '@/lib/api'
 import { he } from '@/lib/strings.he'
 import type { CandidateRow } from '@/lib/types'
-import { fullName } from '@/lib/utils'
+import { fullName, initials } from '@/lib/utils'
 import { StatusBadge } from './StatusBadge'
 
 declare module '@tanstack/react-table' {
@@ -45,15 +46,23 @@ export const Empty = () => (
 export const nameColumn = col.accessor((r) => fullName(r), {
   id: 'name',
   header: he.table.fullName,
-  meta: { sortKey: 'name', className: 'w-[15%]' },
+  meta: { sortKey: 'name', className: 'w-[18%]' },
   cell: ({ row }) => (
-    <div className="flex min-w-0 flex-col gap-1">
-      <span className="truncate font-medium text-foreground">{fullName(row.original)}</span>
-      {row.original.status !== 'active' && (
-        <span>
-          <StatusBadge status={row.original.status} />
+    <div className="flex min-w-0 items-center gap-3">
+      <Seal
+        text={initials(row.original.first_name, row.original.last_name)}
+        tone={row.original.gender}
+      />
+      <div className="flex min-w-0 flex-col gap-1">
+        <span data-cell="name" className="truncate font-semibold text-foreground">
+          {fullName(row.original)}
         </span>
-      )}
+        {row.original.status !== 'active' && (
+          <span>
+            <StatusBadge status={row.original.status} />
+          </span>
+        )}
+      </div>
     </div>
   ),
 })

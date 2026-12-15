@@ -133,7 +133,7 @@ function dragGhost(name: string, to: Gender): HTMLElement {
     insetInlineStart: '0',
     padding: '6px 14px',
     borderRadius: '999px',
-    font: '500 14px Heebo, system-ui, sans-serif',
+    font: '500 14px Rubik, system-ui, sans-serif',
     background: 'hsl(var(--card))',
     color: 'hsl(var(--foreground))',
     border: '1px solid hsl(var(--brand))',

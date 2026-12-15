@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss'
 import animate from 'tailwindcss-animate'
 
 /**
- * Design tokens — "Calm Productivity".
+ * Design tokens — "Ink & Gold".
  * Every color, size, radius and shadow used in the app comes from here
  * (values live as CSS variables in src/index.css). See docs/DESIGN_SYSTEM.md.
  */
@@ -14,22 +14,25 @@ export default {
     container: { center: true, padding: '1rem', screens: { '2xl': '1440px' } },
     // Breakpoints (Tailwind defaults, documented): sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536
     fontFamily: {
-      sans: ['Heebo', 'system-ui', 'Arial', 'sans-serif'],
+      sans: ['Rubik', 'system-ui', 'Arial', 'sans-serif'],
     },
     // Type scale — replaces Tailwind's defaults so no ad-hoc sizes can sneak in.
     fontSize: {
-      display: ['2rem', { lineHeight: '2.5rem', fontWeight: '700', letterSpacing: '-0.01em' }],
-      h1: ['1.5rem', { lineHeight: '2rem', fontWeight: '700' }],
-      h2: ['1.25rem', { lineHeight: '1.75rem', fontWeight: '600' }],
-      h3: ['1.125rem', { lineHeight: '1.625rem', fontWeight: '600' }],
-      h4: ['1rem', { lineHeight: '1.5rem', fontWeight: '600' }],
-      'body-lg': ['1rem', { lineHeight: '1.625rem' }],
-      body: ['0.875rem', { lineHeight: '1.375rem' }],
-      'body-sm': ['0.8125rem', { lineHeight: '1.25rem' }],
-      caption: ['0.75rem', { lineHeight: '1rem' }],
-      label: ['0.8125rem', { lineHeight: '1.25rem', fontWeight: '500' }],
-      button: ['0.875rem', { lineHeight: '1.25rem', fontWeight: '500' }],
-      table: ['0.875rem', { lineHeight: '1.25rem' }],
+      hero: ['2.5rem', { lineHeight: '1.1', fontWeight: '700' }],
+      display: ['2.25rem', { lineHeight: '1.15', fontWeight: '700' }],
+      h1: ['1.5rem', { lineHeight: '1.3', fontWeight: '700' }],
+      dialog: ['1.375rem', { lineHeight: '1.3', fontWeight: '700' }],
+      h2: ['1.25rem', { lineHeight: '1.35', fontWeight: '600' }],
+      h3: ['1.125rem', { lineHeight: '1.4', fontWeight: '600' }],
+      h4: ['0.9375rem', { lineHeight: '1.45', fontWeight: '600' }],
+      'body-lg': ['0.9375rem', { lineHeight: '1.55' }],
+      body: ['0.875rem', { lineHeight: '1.5' }],
+      'body-sm': ['0.8125rem', { lineHeight: '1.5' }],
+      caption: ['0.75rem', { lineHeight: '1.4' }],
+      tiny: ['0.6875rem', { lineHeight: '1.3', fontWeight: '500' }],
+      label: ['0.8125rem', { lineHeight: '1.5', fontWeight: '500' }],
+      button: ['0.875rem', { lineHeight: '1.5', fontWeight: '500' }],
+      table: ['0.875rem', { lineHeight: '1.5' }],
     },
     borderRadius: {
       none: '0',
@@ -37,6 +40,7 @@ export default {
       DEFAULT: 'var(--radius-sm)',
       md: 'var(--radius-md)',
       lg: 'var(--radius-lg)',
+      xl: 'var(--radius-xl)',
       full: '9999px',
     },
     boxShadow: {
@@ -44,8 +48,25 @@ export default {
       sm: 'var(--shadow-sm)',
       md: 'var(--shadow-md)',
       lg: 'var(--shadow-lg)',
+      btn: 'var(--shadow-btn)',
+      gold: 'var(--shadow-gold)',
+      danger: 'var(--shadow-danger)',
+      seal: 'var(--shadow-seal)',
+      nav: 'var(--shadow-nav)',
+      focus: 'var(--shadow-focus)',
+      field: 'var(--shadow-field)',
     },
     extend: {
+      backgroundImage: {
+        ink: 'var(--fill-ink)',
+        gold: 'var(--fill-gold)',
+        'gold-chip': 'var(--fill-gold-chip)',
+        danger: 'var(--fill-danger)',
+        'nav-active': 'var(--fill-nav-active)',
+        'seal-male': 'var(--fill-seal-male)',
+        'seal-female': 'var(--fill-seal-female)',
+        'seal-gold': 'var(--fill-seal-gold)',
+      },
       colors: {
         background: token('background'),
         foreground: token('foreground'),
@@ -64,11 +85,33 @@ export default {
         muted: { DEFAULT: token('muted'), foreground: token('muted-foreground') },
         accent: { DEFAULT: token('accent'), foreground: token('accent-foreground') },
         brand: token('brand'),
+        dim: token('dim-foreground'),
+        ink: {
+          900: token('ink-900'),
+          800: token('ink-800'),
+          600: token('ink-600'),
+          500: token('ink-500'),
+        },
+        gold: {
+          700: token('gold-700'),
+          600: token('gold-600'),
+          500: token('gold-500'),
+          400: token('gold-400'),
+          300: token('gold-300'),
+          100: token('gold-100'),
+        },
+        male: { DEFAULT: token('male'), soft: token('male-soft') },
+        female: { DEFAULT: token('female'), soft: token('female-soft') },
+        'on-dark': { DEFAULT: token('on-dark'), muted: token('on-dark-muted') },
+        nav: token('nav-foreground'),
+        line: token('line'),
+        online: token('online'),
         destructive: {
           DEFAULT: token('destructive'),
           hover: token('destructive-hover'),
           foreground: token('primary-foreground'),
           soft: token('destructive-soft'),
+          line: token('destructive-line'),
         },
         success: { DEFAULT: token('success'), soft: token('success-soft') },
         warning: {

@@ -180,7 +180,7 @@ export function FilterBar(props: Props) {
       className="sticky z-20 border-b border-border bg-background"
       style={{ top: 'var(--header-h)' }}
     >
-      <div className="space-y-3 px-4 py-3 md:px-8">
+      <div className="space-y-3 px-4 py-3.5 md:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
           <GenderTabs gender={api.gender} onChange={api.setGender} />
           <SearchBox
@@ -223,8 +223,8 @@ export function FilterBar(props: Props) {
           </p>
           <Tooltip content={he.exportCsv.button}>
             <Button
-              size="icon-sm"
-              variant="ghost"
+              size="icon"
+              variant="outline"
               aria-label={he.exportCsv.button}
               disabled={loading || rows.length === 0}
               onClick={() => void exportCandidatesExcel(rows, api.gender)}

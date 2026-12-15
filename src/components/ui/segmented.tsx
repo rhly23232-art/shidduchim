@@ -57,7 +57,10 @@ export function Segmented<T extends string>({
       role={role}
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={cn('inline-flex gap-1 rounded-md bg-secondary p-1', className)}
+      className={cn(
+        'inline-flex gap-1 rounded-md border border-border bg-secondary-hover/60 p-1 shadow-field',
+        className,
+      )}
     >
       {items.map((item) => {
         const on = item.value === value
@@ -77,9 +80,9 @@ export function Segmented<T extends string>({
             onClick={() => onChange(item.value)}
             className={cn(
               'inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-sm font-medium transition-[background-color,color,box-shadow] duration-fast ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              size === 'sm' ? 'h-7 px-3 text-body-sm' : 'h-8 px-4 text-body',
+              size === 'sm' ? 'h-8 px-3 text-body-sm' : 'h-9 px-4 text-body',
               on
-                ? 'bg-card text-foreground shadow-sm'
+                ? 'bg-card font-semibold text-foreground shadow-[0_1px_2px_rgb(18_26_46/0.08),0_4px_10px_rgb(18_26_46/0.06)]'
                 : 'text-muted-foreground hover:text-foreground',
               extraClass,
             )}

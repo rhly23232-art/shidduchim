@@ -41,7 +41,7 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
   const rows = page.locator('tbody tr')
   for (let i = 0; i < FORMATS.length; i++) {
     const row = rows.nth(i)
-    const name = (await row.locator('td:first-child span.font-medium').innerText()).trim()
+    const name = (await row.locator('td:first-child [data-cell=name]').innerText()).trim()
     const existing = row.getByRole('button', { name: /פעולות תמונה עבור/ })
     if (await existing.count()) {
       await existing.click()
@@ -66,7 +66,7 @@ const FORMATS = ['iphone.heic', 'photo.tiff', 'photo.webp', 'photo.gif', 'photo.
 
   // ---- the stored file is a JPEG of at most 1600px
   const first = rows.first()
-  const firstName = (await first.locator('td:first-child span.font-medium').innerText()).trim()
+  const firstName = (await first.locator('td:first-child [data-cell=name]').innerText()).trim()
   const large = rows.nth(FORMATS.indexOf('large.jpg'))
   await large.getByRole('button', { name: /פעולות תמונה עבור/ }).click()
   await page.getByRole('menuitem', { name: 'הצגת התמונה' }).click()

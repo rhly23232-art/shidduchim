@@ -36,7 +36,7 @@ const ok = (c, s) => {
   // ---- drag a בחור onto the בחורות tab
   await open('male')
   const row = page.locator('tbody tr').first()
-  const name = (await row.locator('td:first-child span.font-medium').innerText()).trim()
+  const name = (await row.locator('td:first-child [data-cell=name]').innerText()).trim()
   const femaleTab = page.getByRole('tab', { name: 'בחורות' })
   const maleTab = page.getByRole('tab', { name: 'בחורים' })
   await drag(row, femaleTab, async () => {

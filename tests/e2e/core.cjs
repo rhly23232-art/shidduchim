@@ -35,7 +35,7 @@ const ok = (cond, s) => {
       )
   }
   const names = async () =>
-    await page.locator('tbody tr td:first-child span.font-medium').allInnerTexts()
+    await page.locator('tbody tr td:first-child [data-cell=name]').allInnerTexts()
   const waitRows = () => page.waitForSelector('tbody tr td:first-child >> text=/\\S/')
 
   // ---- login
